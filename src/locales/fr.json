@@ -288,6 +288,7 @@
     },
     "installer": {
         "backingup": "Sauvegarde...",
+        "bootloaderDone": "Bootloader installé avec succès !",
         "channels": {
             "beta": {
                 "description": "Recommandée. Plus stable que Dev, souvent mise à jour. Utiliser cette version pour pouvoir choisir un thème.",
@@ -309,6 +310,7 @@
         "done": "Fait",
         "download404": "Erreur de réseau: Fichier non trouvé (404)",
         "downloading": "Téléchargement",
+        "downloadingBootloader": "Téléchargement du bootloader...",
         "downloadingRecovery": "Téléchargement du logiciel de récupération...",
         "e16": {
             "beforeLink": "Pour déverrouiller votre calculatrice, jetez un œil à",
@@ -353,6 +355,7 @@
         "installing": "Installation...",
         "installing1of2": "Installation 1/2...",
         "installing2of2": "Installation 2/2...",
+        "installingBootloader": "Installation du bootloader...",
         "installingRecovery": "Installation du logiciel de récupération...",
         "internalUnavailable": "Avertissement : Stockage interne indisponible. Cela se produit quand le bootloader est utilisé. Pour supprimer ou mettre à jour ce dernier, veuillez utiliser le mode de restauration.",
         "joinDiscord": "Rejoignez le serveur discord de la communauté Omega",

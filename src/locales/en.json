@@ -288,6 +288,7 @@
     },
     "installer": {
         "backingup": "Backing up...",
+        "bootloaderDone": "Bootloader installed successfully!",
         "channels": {
             "beta": {
                 "description": "Recommended. More stable than dev, often updated. Use this if you want to select a theme",
@@ -319,6 +320,7 @@
         "done": "Done",
         "download404": "Network Error: Couldn't find required file (404)",
         "downloading": "Downloading",
+        "downloadingBootloader": "Downloading bootloader...",
         "downloadingRecovery": "Downloading recovery software...",
         "drop": "Drop binpack here to install it",
         "e16": {
@@ -364,6 +366,7 @@
         "installing": "Installing...",
         "installing1of2": "Installing 1 of 2...",
         "installing2of2": "Installing 2 of 2...",
+        "installingBootloader": "Installing bootloader...",
         "installingRecovery": "Installing recovery software...",
         "internalUnavailable": "Warning: Internal storage unavailable. This happens when you use a bootloader and means you can't update or remove the bootloader right now. Use the recovery mode for that instead.",
         "joinDiscord": "Join the Omega community discord server",

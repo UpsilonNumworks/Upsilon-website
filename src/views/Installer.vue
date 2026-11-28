@@ -13,6 +13,9 @@
         <button @click="recoveryClick" v-if="showButtons" id="btn-recovery">
           {{ t('installer.recovery') }}
         </button>
+        <button @click="updateBootloaderClick" v-if="showButtons" id="btn-bootloader-update">
+          {{ t('installer.updateBootloader') }}
+        </button>
         <form v-if="showInstaller" id="install-form">
           <label for="select-channel">{{ t('installer.releaseChannel') }} :</label>
           <CustomSelect name="select-channel" sid="select-channel" @updated="setChannel" :current="channel"
@@ -321,6 +324,12 @@ export default defineComponent({
         await _this.recovery()
       }, this.onError)
     },
+    async updateBootloaderClick () {
+      const _this = this
+      this.calculatorRecovery.detect(async function () {
+        await _this.updateBootloader()
+      }, this.onError)
+    },
     onload () {
       if (!('usb' in navigator)) {
         this.statusHTML = this.t('installer.incompatibleBrowser')
@@ -445,6 +454,18 @@ export default defineComponent({
           this.showProgressbar = false
           this.showButtons = true
           this.statusHTML = this.t('installer.recoveryDone')
+          break
+        case 'downloadingBootloader':
+          this.showButtons = false
+          this.statusHTML = this.t('installer.downloadingBootloader')
+          break
+        case 'installingBootloader':
+          this.statusHTML = this.t('installer.installingBootloader')
+          break
+        case 'bootloaderDone':
+          this.showProgressbar = false
+          this.showButtons = true
+          this.statusHTML = this.t('installer.bootloaderDone')
           break
         case 'unknownModelDone':
           this.showProgressbar = false
@@ -671,6 +692,30 @@ export default defineComponent({
         await this.calculatorRecovery.flashRecovery(flasher)
         console.log('Recovery flashed successfully')
         this.setStatus('recoveryDone')
+      } catch (error) {
+        this.onError(error)
+      } finally {
+        this.shouldRestoreStorage = true
+      }
+    },
+    async updateBootloader () {
+      // Flash Upsilon's recovery on the calculator
+      try {
+        this.inRecoveryMode = true
+        await this.initInstall()
+        const model = this.calculatorRecovery.getModel()
+        console.log('Model : ' + model)
+        console.log('Downloading bootloader')
+        this.setStatus('downloadingBootloader')
+        this.channel = 'dev'
+        const bootloader = await downloadBin('bootloader', this.calculatorRecovery.getModel() === '????' ? 'N0110' : ('N' + this.calculatorRecovery.getModel()), this.channel, this.theme, this.lang, this.t)
+        console.log('Flashing bootloader')
+        this.setStatus('installingBootloader')
+        this.calculatorRecovery.device.startAddress = 0x08000000
+        await this.calculatorRecovery.device.clearStatus()
+        await this.calculatorRecovery.device.do_download(this.calculatorRecovery.transferSize, bootloader, true)
+        console.log('Bootloader flashed successfully')
+        this.setStatus('bootloaderDone')
       } catch (error) {
         this.onError(error)
       } finally {
@@ -910,13 +955,13 @@ h1 {
   color: var(--upsilon-2);
 }
 
-#btn-recovery {
+#btn-recovery, #btn-bootloader-update {
   background-color: var(--upsilon-2);
   color: var(--foreground);
   border: 2px solid var(--foreground-2);
 }
 
-#btn-recovery:hover {
+#btn-recovery:hover, #btn-bootloader-update:hover {
   background-color: var(--foreground-2);
   color: var(--upsilon-2);
 }
