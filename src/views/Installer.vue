@@ -483,6 +483,7 @@ export default defineComponent({
       this.modelUnknown = false
       this.internalAvailable = this.calculator.device.settings.name.includes('0x08000000/04*016Kg')
       this.setStatus('connected')
+      console.log('Model :', this.calculator.getModel())
       if (this.calculator.getModel() === '????') {
         this.setStatus('unknownConnected')
       }
@@ -600,7 +601,7 @@ export default defineComponent({
             this.patchUsername(bin)
             this.binaries.push({ address: addresses.internal, uuid: Math.floor(Math.random() * 1000000), file: new File([bin], 'internal.bin') })
           } else if (model === '????' || !this.internalAvailable) {
-            const externalBin = await downloadBin(this.slot, 'N0110', this.channel, this.theme, this.lang, this.t)
+            const externalBin = await downloadBin(this.slot, model === '????' ? 'N0110' : ('N' + this.calculator.getModel()), this.channel, this.theme, this.lang, this.t)
             this.patchUsername(externalBin)
             if (this.slot === 'B') {
               this.binaries.push({ address: addresses.b, uuid: Math.floor(Math.random() * 1000000), file: new File([externalBin], 'external.bin') })
@@ -608,7 +609,7 @@ export default defineComponent({
               this.binaries.push({ address: addresses.external, uuid: Math.floor(Math.random() * 1000000), file: new File([externalBin], 'external.bin') })
             }
           } else if (model === '0110') {
-            const externalBin = await downloadBin(this.slot === 'legacy' ? 'external' : this.slot, 'N0110', this.channel, this.theme, this.lang, this.t)
+            const externalBin = await downloadBin(this.slot === 'legacy' ? 'external' : this.slot, model === '????' ? 'N0110' : ('N' + this.calculator.getModel()), this.channel, this.theme, this.lang, this.t)
             // Patch the username on slot A and B if we're not in legacy mode
             if (this.slot !== 'legacy') {
               this.patchUsername(externalBin)
@@ -618,7 +619,7 @@ export default defineComponent({
             } else {
               this.binaries.push({ address: addresses.external, uuid: Math.floor(Math.random() * 1000000), file: new File([externalBin], 'external.bin') })
             }
-            const internalBin = await downloadBin(this.slot === 'legacy' ? 'internal' : 'bootloader', 'N0110', this.channel, this.theme, this.lang, this.t)
+            const internalBin = await downloadBin(this.slot === 'legacy' ? 'internal' : 'bootloader', model === '????' ? 'N0110' : ('N' + this.calculator.getModel()), this.channel, this.theme, this.lang, this.t)
             // Patch the username in we're in legacy mode
             if (this.slot === 'legacy') {
               this.patchUsername(internalBin)

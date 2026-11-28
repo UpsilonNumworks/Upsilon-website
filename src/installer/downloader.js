@@ -19,8 +19,8 @@ export async function downloadBin (name, model, channel, theme, lang, t) {
     fwname += '.bin'
   }
 
-  const jsonUrl = `${mirror}${channel}/${model.toLowerCase() === 'n0100' ? 'n100' : 'n110'
-        }%2F${fwname}`
+  console.log(model)
+  const jsonUrl = `${mirror}${channel}/n${model.substring(2, 5)}%2F${fwname}`
   console.log('Downloading ' + fwname)
   const binUrl = jsonUrl
   const shaUrl = jsonUrl + '.sha256'
