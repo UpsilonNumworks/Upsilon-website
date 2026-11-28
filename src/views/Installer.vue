@@ -712,7 +712,7 @@ export default defineComponent({
         console.log('Flashing bootloader')
         this.setStatus('installingBootloader')
         this.calculatorRecovery.device.startAddress = 0x08000000
-        await this.calculatorRecovery.device.clearStatus()
+        console.log(bootloader, this.calculatorRecovery.transferSize)
         await this.calculatorRecovery.device.do_download(this.calculatorRecovery.transferSize, bootloader, true)
         console.log('Bootloader flashed successfully')
         this.setStatus('bootloaderDone')
