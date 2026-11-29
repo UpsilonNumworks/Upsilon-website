@@ -647,6 +647,23 @@ export default defineComponent({
               this.patchUsername(internalBin)
             }
             this.binaries.push({ address: addresses.internal, uuid: Math.floor(Math.random() * 1000000), file: new File([internalBin], 'internal.bin') })
+          } else if (model === '0115') {
+            const externalBin = await downloadBin(this.slot === 'legacy' ? 'external' : this.slot, 'N0115', this.channel, this.theme, this.lang, this.t)
+            // Patch the username on slot A and B if we're not in legacy mode
+            if (this.slot !== 'legacy') {
+              this.patchUsername(externalBin)
+            }
+            if (this.slot === 'B') {
+              this.binaries.push({ address: addresses.b, uuid: Math.floor(Math.random() * 1000000), file: new File([externalBin], 'external.bin') })
+            } else {
+              this.binaries.push({ address: addresses.external, uuid: Math.floor(Math.random() * 1000000), file: new File([externalBin], 'external.bin') })
+            }
+            const internalBin = await downloadBin(this.slot === 'legacy' ? 'internal' : 'bootloader', 'N0115', this.channel, this.theme, this.lang, this.t)
+            // Patch the username in we're in legacy mode
+            if (this.slot === 'legacy') {
+              this.patchUsername(internalBin)
+            }
+            this.binaries.push({ address: addresses.internal, uuid: Math.floor(Math.random() * 1000000), file: new File([internalBin], 'internal.bin') })
           } else {
             throw new Error(this.t('installer.unsupportedModel') + ':' + model)
           }
