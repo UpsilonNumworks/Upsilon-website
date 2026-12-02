@@ -55,6 +55,10 @@ export default {
   background: var(--tag-fix);
   outline: solid var(--tag-fix-outline) 2pt;
 }
+.release-tag-upd {
+  background: var(--tag-update);
+  outline: solid var(--tag-update-outline) 2pt;
+}
 .release-item{
     display:flex;
     align-items: center;
